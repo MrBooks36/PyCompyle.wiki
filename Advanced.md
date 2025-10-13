@@ -17,10 +17,12 @@ argparse is used for parsing arguments
 ### `-nc`, `--noconfirm`
 ```python
 if not args.noconfirm:
-        getpass('Press Enter to continue building the EXE')
+        getpass('Press Enter to continue building the EXE') 
 ```
 Getpass it used go if the user bumps there keyboard it will not show up 
+
 ---
+
 
 ### `-f`, `--folder`
 Fill this in: How PyCompyle switches from onefile EXE to folder build internally.
