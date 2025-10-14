@@ -18,19 +18,22 @@ argparse is used for parsing arguments
 ```python
 if not args.noconfirm:
         getpass('Press Enter to continue building the EXE') 
+makexe.main(folder_path, args)
 ```
-Getpass it used go if the user bumps there keyboard it will not show up 
+When this flag is specified it will skip the confirmation of moving onto the [second phase](https://github.com/MrBooks36/PyCompyle/blob/main/components/makexe.py).  
+Getpass it used go if the user bumps there keyboard it will not show up.
 
 ---
 
 
 ### `-f`, `--folder`
-Fill this in: How PyCompyle switches from onefile EXE to folder build internally.
+When this flag is specified the [compiler](https://github.com/MrBooks36/PyCompyle/blob/main/components/makexe.py) will remove the `.build` suffix from the build folder and point all operations to the new folder.
 
 ---
 
 ### `-zip`, `--zip`
-Fill this in: How PyCompyle builds a zip package instead of a onefile EXE internally.
+When this flag is specified the [compiler](https://github.com/MrBooks36/PyCompyle/blob/main/components/makexe.py) will compress the folder into a `.zip` file before cleanup.  
+Will automatically imply the `--folder` flag.
 
 ---
 
