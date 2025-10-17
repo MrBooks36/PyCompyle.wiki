@@ -32,48 +32,66 @@ When this flag is specified the [compiler](https://github.com/MrBooks36/PyCompyl
 ---
 
 ### `-zip`, `--zip`
-When this flag is specified the [compiler](https://github.com/MrBooks36/PyCompyle/blob/main/components/makexe.py) will compress the folder into a `.zip` file before cleanup.  
+The [compiler](https://github.com/MrBooks36/PyCompyle/blob/main/components/makexe.py) will compress the folder into a `.zip` file before cleanup.  
 Will automatically imply the `--folder` flag.
 
 ---
 
 ### `-bat`, `--bat`
-Fill this in: How PyCompyle creates and links a .bat file for launching the script.
+The [compiler](https://github.com/MrBooks36/PyCompyle/blob/main/components/makexe.py) will create a .bat file with the name of the original script (e.g. test.py) this this code:
+``` batch
+@echo off
+%~dp0\python.exe %~dp0\__main__.py
+```  
+Will automatically imply the `--folder` flag.
 
 ---
 
 ### `-i`, `--icon`
-Fill this in: How PyCompyle embeds or replaces the EXE icon internally.
+The [compiler](https://github.com/MrBooks36/PyCompyle/blob/main/components/makexe.py) will download [ResourceHacker](https://www.angusj.com/resourcehacker) and use it to add the icon to the executable
 
 ---
 
 ### `-p`, `--package`
-Fill this in: How PyCompyle resolves and includes additional packages manually.
+When this flag is passed the import wrapping system will append the listed packages to the `temp_script.py` that checks for imports with: 
+```python
+str([m.__name__ for m in sys.modules.values() if m])
+``` 
 
 ---
 
 ### `-v`, `--verbose`
-Fill this in: How PyCompyle enables detailed logging internally.
+The program will setup logging with the logging level of `debug`.  
+Pretty simple.
 
 ---
 
 ### `-w`, `--windowed`
-Fill this in: How PyCompyle configures the EXE to suppress the console internally.
+The [compiler](https://github.com/MrBooks36/PyCompyle/blob/main/components/makexe.py) will use the pre-made windowed bootloader instead of the normal bootloader
 
 ---
 
 ### `-k`, `--keepfiles`
-Fill this in: How PyCompyle decides which build files to retain internally.
+The program will skip the cleanup of files.   
+Pretty simple.
 
 ---
 
 ### `-d`, `--debug`
-Fill this in: How PyCompyle activates debugging tools, affects other options, and processes internally.
+Enables all debugging tools: --verbose --keepfiles --folder and disables --windowed and --zip
+```python
+if args.debug:
+ args.verbose = True
+ args.keepfiles = True
+ args.folder = True
+ args.zip = False
+ args.windowed = False
+```
 
 ---
 
 ### `-c`, `--copy`
-Fill this in: How PyCompyle copies additional files or folders into the build directory internally.
+This will copy items excluding  pycache, .git, .github, .gitignore, readme*, licence*, .vscode
 
 ---
 
