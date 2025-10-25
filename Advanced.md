@@ -67,7 +67,7 @@ Pretty simple.
 ---
 
 ### `-w`, `--windowed`
-The [compiler](https://github.com/MrBooks36/PyCompyle/blob/main/components/makexe.py) will use the pre-made windowed bootloader instead of the normal bootloader
+The [compiler](https://github.com/MrBooks36/PyCompyle/blob/main/components/makexe.py) will use the pre-made windowed bootloader instead of the normal bootloader (Compatible with --uac)
 
 ---
 
@@ -92,23 +92,26 @@ if args.debug:
 
 ### `-c`, `--copy`
 This will copy items excluding  pycache, .git, .github, .gitignore, readme*, licence*, .vscode
+Pretty simple.
 
 ---
 
 ### `-uac`, `--uac`
-Fill this in: How PyCompyle adds a UAC prompt to the EXE internally.
+The [compiler](https://github.com/MrBooks36/PyCompyle/blob/main/components/makexe.py) will use the pre-made uac bootloader instead of the normal bootloader. (Compatible with --windowed)
 
 ---
 
 ### `--force-refresh`
-Fill this in: How PyCompyle removes cache and reinstalls components internally.
+Deletes %localappdata%/PyCompyle.cache
+Pretty simple.
 
 ---
 
 ### `--disable-compressing`
-Fill this in: How PyCompyle bypasses file compression internally.
+Skips UPX binary compression and top level PY compression
 
 ---
 
 ### `--disable-password`
-Fill this in: How PyCompyle disables password protection on onefile EXE internally.
+Does not use a password in the zipping phase of building the onefilexe 
+Pretty simple.
