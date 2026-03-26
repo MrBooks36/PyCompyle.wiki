@@ -4,7 +4,7 @@
 ## Table of Contents 
 - [Installation](#installation)  
 - [Usage](#usage)  
-- [Advanced Usage](#advanced-usage)  
+- [Plugins](#plugins)  
 - [Contributing](#contributing)  
 - [License](#license)  
 
@@ -59,7 +59,7 @@ python -m PyCompyle source_file.py
 
 
 ## Plugins
-The documentation for plugins can be found [here](plugins.md)
+The documentation for plugins can be found [here](plugins)
 
 
 ## Contributing
